@@ -20,6 +20,17 @@ import { buildDossier } from "./vendor/makefun-frontend.ts";
 const repoRoot = fileURLToPath(new URL(".", import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
+// The caps mirror the scorer's gate: at most 4 screenshots, each at most
+// 256 KiB; at most 993 files and 16 MiB under app/; dossier text at most
+// 160 KiB. buildDossier refuses anything past those limits, so a bad hand-in
+// fails loudly here instead of silently passing the gate.
+const DOSSIER_LIMITS = {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  app_max_files: 993,
+  app_max_bytes: 16777216,
+};
+
 mkdirSync(outputDir, { recursive: true });
 cpSync(join(repoRoot, "app"), join(outputDir, "app"), { recursive: true });
 
@@ -29,16 +40,7 @@ if (existsSync(join(repoRoot, "screenshots"))) {
   cpSync(join(repoRoot, "screenshots"), shotsDir, { recursive: true });
 }
 
-// The caps mirror the scorer's gate: at most 4 screenshots, each at most
-// 256 KiB; at most 993 files and 16 MiB under app/; dossier text at most
-// 160 KiB. buildDossier refuses anything past those limits, so a bad hand-in
-// fails loudly here instead of silently passing the gate.
 writeFileSync(
   join(outputDir, "dossier.json"),
-  buildDossier(outputDir, {
-    text_max_bytes: 163840,
-    screenshots: { max: 4, max_bytes: 262144 },
-    app_max_files: 993,
-    app_max_bytes: 16777216,
-  }),
+  buildDossier(outputDir, DOSSIER_LIMITS),
 );
