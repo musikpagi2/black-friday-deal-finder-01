@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Scout — Black Friday &amp; Cyber Monday 2026 Deals, Checked</title>
+<meta name="description" content="50 real Black Friday and Cyber Monday 2026 deals, checked 27 Nov 2026 at Amazon, Best Buy, Walmart, Target, Samsung and Costco — with an honest verdict on whether each one is really a deal.">
+<link rel="stylesheet" href="style.css">
+<script src="deals.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Black Friday &middot; Cyber Monday 2026</p>
+    <h1><span class="scout">Deal Scout</span> — real deals, checked today</h1>
+    <p class="lede">Fifty Black Friday and Cyber Monday deals our agent found and checked on
+    Friday 27 November 2026, at six stores. Every card shows the sale price, the usual
+    price, the saving, the store link, when it was checked — and an honest verdict on
+    whether it is really a deal.</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-deals">–</b><span>deals checked</span></div>
+      <div class="stat"><b id="stat-stores">–</b><span>stores</span></div>
+      <div class="stat"><b id="stat-saved">–</b><span>total savings</span></div>
+      <div class="stat"><b id="stat-avg">–</b><span>average discount</span></div>
+      <div class="stat"><b id="stat-real">–</b><span>real deals</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-bar">
+    <input type="search" id="search" placeholder="Search deals — try “headphones”, “TV”, “LEGO”…" aria-label="Search deals">
+    <label for="filter-category">Category</label>
+    <select id="filter-category"><option value="All">All categories</option></select>
+    <label for="filter-store">Store</label>
+    <select id="filter-store"><option value="All">All stores</option></select>
+    <label for="filter-discount">Min. discount</label>
+    <select id="filter-discount">
+      <option value="0">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="30">30% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <label for="sort">Sort</label>
+    <select id="sort">
+      <option value="best">Best deals first</option>
+      <option value="discount">Biggest discount</option>
+      <option value="saving">Biggest saving</option>
+      <option value="low">Lowest price</option>
+      <option value="high">Highest price</option>
+    </select>
+    <button class="reset" id="reset" type="button">Reset</button>
+  </div>
+</div>
+<p class="count" id="count"></p>
+
+<main class="grid" id="grid"></main>
+
+<section class="method">
+  <div class="method-box">
+    <h2>How these deals were checked</h2>
+    <p>On Friday 27 November 2026 our agent read each price at the store or in a
+    reputable deals source that names the store — 9to5Toys, Wirecutter, the stores'
+    own Black Friday releases and ads, and Product Bible. A deal is listed only if a
+    store or a named source showed that product at that price. Prices move fast on
+    Black Friday, so always confirm at checkout.</p>
+    <ul>
+      <li><b>Real deal</b> — a genuine low or an exceptional cut (an all-time low, or a flagship at a rare price).</li>
+      <li><b>Strong price</b> — a solid discount on a current product, worth buying if you want it.</li>
+      <li><b>Routine sale</b> — a small or common cut; fine, but not a reason to rush.</li>
+      <li><b>Check first</b> — the “was” price looks inflated; compare the street price before you buy.</li>
+    </ul>
+    <p>Two listings of the same product at different stores are kept side by side on
+    purpose, so you can compare — for example the MacBook Air 13-inch (M5) at $989
+    on Amazon versus $1,049 at Best Buy, and the Galaxy S26 FE at $499.99 at both
+    Samsung.com and Best Buy.</p>
+    <div class="legend">
+      <span class="v-real">Real deal</span>
+      <span class="v-strong">Strong price</span>
+      <span class="v-routine">Routine sale</span>
+      <span class="v-check">Check first</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Deal Scout is an independent deal finder. Prices were checked 27 November 2026 and
+  can change at any time; the store's page at checkout is the final word. Store names
+  belong to their owners. Some deals need a membership (Costco) or have conditions
+  noted on the card. Black Friday is 27 November 2026; Cyber Monday is 30 November 2026.
+</footer>
+</body>
+</html>
